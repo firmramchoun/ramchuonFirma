@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RAMCHON FIRMA | Dattes, Raisins & Herbes Fraîches</title>
+    <!-- Google Fonts: Inter & Cairo for Arabic support -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome for clean icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        cream: '#FAF8F5',
+                        sand: '#F2ECE1',
+                        olive: {
+                            DEFAULT: '#3B5E2B',
+                            dark: '#253D1B',
+                            light: '#5A8246'
+                        },
+                        amberDate: {
+                            DEFAULT: '#C87D32',
+                            light: '#E3A464',
+                            dark: '#9E5E1E'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'Cairo', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-cream text-stone-800 font-sans antialiased selection:bg-olive selection:text-white">
+
+    <!-- Top Promotional Announcement Bar -->
+    <div class="bg-olive-dark text-cream text-xs sm:text-sm py-2 px-4 text-center font-medium tracking-wide">
+        <span data-i18n="top_banner">🌿 Production Agricole 100% Naturelle — Dattes, Raisins , zitoun  & Herbes Fraîches (Rbi3) | Site Vitrine & Partenariats</span>
+    </div>
+
+    <!-- Navigation Header -->
+    <header class="sticky top-0 z-40 bg-cream/95 backdrop-blur-md border-b border-stone-200/80 shadow-sm transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Brand Logo -->
+                <a href="#accueil" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 rounded-2xl bg-olive flex items-center justify-center text-white shadow-md group-hover:bg-olive-dark transition">
+                        <i class="fa-solid fa-seedling text-xl"></i>
+                    </div>
+                    <div>
+                        <span class="block text-xl sm:text-2xl font-extrabold tracking-tight text-olive-dark leading-none">RAMCHON  FIRMA</span>
+                        <span class="text-[11px] uppercase tracking-widest text-amberDate font-semibold" data-i18n="brand_sub">Agricole : Hassan Rmchoun</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Links -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-stone-700">
+                    <a href="#accueil" class="hover:text-olive transition py-2" data-i18n="nav_home">Accueil</a>
+                    <a href="#produits" class="hover:text-olive transition py-2" data-i18n="nav_products">Nos Produits</a>
+                    <a href="#engagements" class="hover:text-olive transition py-2" data-i18n="nav_values">Nos Engagements</a>
+                    <a href="#ferme" class="hover:text-olive transition py-2" data-i18n="nav_farm">Notre Ferme</a>
+                    <a href="#contact" class="hover:text-olive transition py-2" data-i18n="nav_contact">Contact</a>
+                </nav>
+
+                <!-- Language Switcher & CTA -->
+                <div class="hidden md:flex items-center gap-3">
+                    <button id="langToggleBtn" onclick="toggleLanguage()" class="px-3.5 py-2 rounded-xl border border-stone-300 bg-white hover:bg-sand text-xs font-bold text-olive-dark transition flex items-center gap-2 shadow-sm">
+                        <i class="fa-solid fa-globe text-olive"></i>
+                        <span id="langLabel">العربية</span>
+                    </button>
+                    <a href="#contact" class="px-5 py-2.5 rounded-xl bg-olive hover:bg-olive-dark text-white text-sm font-semibold shadow-md hover:shadow-lg transition transform hover:-translate-y-0.5" data-i18n="nav_cta">
+                        Devenir Partenaire
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="flex items-center gap-2 md:hidden">
+                    <button onclick="toggleLanguage()" class="px-3 py-2 rounded-xl border border-stone-300 bg-white text-xs font-bold text-olive-dark">
+                        <span id="langLabelMobile">العربية</span>
+                    </button>
+                    <button id="mobileMenuBtn" onclick="toggleMobileMenu()" class="p-2.5 rounded-xl text-stone-700 hover:bg-sand focus:outline-none">
+                        <i class="fa-solid fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobileMenu" class="hidden md:hidden bg-cream border-t border-stone-200 px-4 pt-3 pb-6 space-y-2 shadow-lg">
+            <a href="#accueil" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl font-semibold text-stone-700 hover:bg-sand hover:text-olive" data-i18n="nav_home">Accueil</a>
+            <a href="#produits" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl font-semibold text-stone-700 hover:bg-sand hover:text-olive" data-i18n="nav_products">Nos Produits</a>
+            <a href="#engagements" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl font-semibold text-stone-700 hover:bg-sand hover:text-olive" data-i18n="nav_values">Nos Engagements</a>
+            <a href="#ferme" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl font-semibold text-stone-700 hover:bg-sand hover:text-olive" data-i18n="nav_farm">Notre Ferme</a>
+            <a href="#contact" onclick="toggleMobileMenu()" class="block px-4 py-3 rounded-xl bg-olive text-white text-center font-semibold mt-2" data-i18n="nav_cta">Devenir Partenaire</a>
+        </div>
+    </header>
+
+    <!-- Hero Showcase Section -->
+    <section id="accueil" class="relative overflow-hidden bg-gradient-to-b from-sand/70 via-cream to-cream pt-8 pb-16 sm:pt-14 sm:pb-24">
+        <!-- Decorative SVG Leaves -->
+        <svg class="hidden lg:block absolute top-6 left-4 w-36 h-36 text-olive/10 pointer-events-none" viewBox="0 0 100 100" fill="currentColor">
+            <path d="M50 5 C20 20, 10 60, 50 95 C90 60, 80 20, 50 5 Z" />
+        </svg>
+        <svg class="hidden lg:block absolute bottom-10 right-6 w-44 h-44 text-amberDate/10 pointer-events-none rotate-45" viewBox="0 0 100 100" fill="currentColor">
+            <path d="M50 5 C20 20, 10 60, 50 95 C90 60, 80 20, 50 5 Z" />
+        </svg>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <!-- Hero Text & Tagline -->
+            <div class="text-center max-w-3xl mx-auto mb-12">
+                <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-olive/10 text-olive-dark text-xs sm:text-sm font-bold mb-5 border border-olive/20">
+                    <i class="fa-solid fa-leaf text-olive"></i>
+                    <span data-i18n="hero_badge">Vitrine Officielle de Production Agricole</span>
+                </div>
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-olive-dark tracking-tight mb-4">
+                    FIRMA NAYT RAMCHON 
+                </h1>
+                <p class="text-lg sm:text-xl font-bold text-amberDate uppercase tracking-wider mb-5" data-i18n="hero_tagline">
+                    FRAIS. DURABLE. RICHESSE AGRICOLE.
+                </p>
+                <p class="text-stone-600 text-base sm:text-lg leading-relaxed mb-8" data-i18n="hero_desc">
+                    Découvrez le savoir-faire de notre domaine agricole spécialisé dans la culture et la récolte de dattes savoureuses, de raisins gorgés de soleil et d'arbres de zitoun (ziit).
+                </p>
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <a href="#produits" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-olive hover:bg-olive-dark text-white font-bold shadow-lg hover:shadow-xl transition flex items-center justify-center gap-2">
+                        <span data-i18n="hero_btn_products">Explorer Nos Récoltes</span>
+                        <i class="fa-solid fa-arrow-down text-sm"></i>
+                    </a>
+                    <a href="#contact" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-white hover:bg-sand text-olive-dark border border-stone-300 font-bold shadow-sm transition flex items-center justify-center gap-2">
+                        <i class="fa-brands fa-whatsapp text-green-600 text-lg"></i>
+                        <span data-i18n="hero_btn_contact">Contact Direct & Publicité</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- 3-Pillar Visual Showcase Banner (Inspired by Ramchon Firma Poster) -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mt-8">
+                <!-- Card 1: Dates -->
+                <div onclick="openProductModal('dates')" class="group cursor-pointer relative rounded-3xl overflow-hidden shadow-lg bg-white border border-stone-200/70 transition duration-300 hover:-translate-y-1.5 hover:shadow-2xl">
+                    <div class="h-64 sm:h-72 overflow-hidden relative">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSK2n7RjkMSf1F4zGdf6Xp13QLRA3Yv63ZXhy5llwDb4g&s=10" 
+                             onerror="this.src='https://placehold.co/800x600/C87D32/FFFFFF?text=Dattes+Ramchon+Firma'"
+                             alt="Dattes Ramchon Firma" 
+                             class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent"></div>
+                        <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-amberDate text-white text-xs font-bold shadow" data-i18n="tag_dates">Récolte Premium</span>
+                        <div class="absolute bottom-4 left-5 right-5 text-white">
+                            <h3 class="text-2xl font-extrabold" data-i18n="cat_dates_title">DATTES (التمر)</h3>
+                            <p class="text-xs text-stone-200 mt-1" data-i18n="cat_dates_sub">Majhoul, Boufeggous & Variétés Authentiques</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2: Grapes -->
+                <div onclick="openProductModal('grapes')" class="group cursor-pointer relative rounded-3xl overflow-hidden shadow-lg bg-white border border-stone-200/70 transition duration-300 hover:-translate-y-1.5 hover:shadow-2xl">
+                    <div class="h-64 sm:h-72 overflow-hidden relative">
+                        <img src="https://images.unsplash.com/photo-1537640538966-79f369143f8f?auto=format&fit=crop&w=800&q=80" 
+                             onerror="this.src='https://placehold.co/800x600/4A3B5E/FFFFFF?text=Raisins+Ramchon+Firma'"
+                             alt="Raisins Ramchon Firma" 
+                             class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent"></div>
+                        <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-purple-700 text-white text-xs font-bold shadow" data-i18n="tag_grapes">Vignobles Ensoleillés</span>
+                        <div class="absolute bottom-4 left-5 right-5 text-white">
+                            <h3 class="text-2xl font-extrabold" data-i18n="cat_grapes_title">RAISINS (العنب)</h3>
+                            <p class="text-xs text-stone-200 mt-1" data-i18n="cat_grapes_sub">Raisins Noirs, Rouges & Blancs Croquants</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3: Fresh Herbs / Rbi3 -->
+                <div onclick="openProductModal('herbs')" class="group cursor-pointer relative rounded-3xl overflow-hidden shadow-lg bg-white border border-stone-200/70 transition duration-300 hover:-translate-y-1.5 hover:shadow-2xl">
+                    <div class="h-64 sm:h-72 overflow-hidden relative">
+                        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTFIICYMWUtSsb9lE40mQFknWy5jITIPMfutUv8jLokUQ&s=10" 
+                             onerror="this.src='https://placehold.co/800x600/3B5E2B/FFFFFF?text=Herbes+Fraiches+Rbi3'"
+                             alt="Herbes Fraîches Rbi3" 
+                             class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 via-black/20 to-transparent"></div>
+                        <span class="absolute top-4 left-4 px-3 py-1 rounded-full bg-olive text-white text-xs font-bold shadow" data-i18n="tag_herbs">Fraîcheur Quotidienne</span>
+                        <div class="absolute bottom-4 left-5 right-5 text-white">
+                            <h3 class="text-2xl font-extrabold" data-i18n="cat_herbs_title"> ZITOUN (ازيتون )</h3>
+                            <p class="text-xs text-stone-200 mt-1" data-i18n="cat_herbs_sub">Menthe, Coriandre, Persil & Aromates</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Detailed Promotional Products Catalog -->
+    <section id="produits" class="py-16 sm:py-24 bg-white border-y border-stone-200/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-amberDate font-bold text-xs uppercase tracking-widest" data-i18n="sec_prod_sub">Catalogue Promotionnel</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-olive-dark mt-2 mb-4" data-i18n="sec_prod_title">Nos Produits Phares</h2>
+                <p class="text-stone-600 text-sm sm:text-base" data-i18n="sec_prod_desc">
+                    Chez Ramchon Firma, chaque culture est suivie avec rigueur pour garantir une fraîcheur irréprochable destinée aux grossistes, marchés et partenaires.
+                </p>
+            </div>
+
+            <!-- Interactive Filter Pills -->
+            <div class="flex flex-wrap justify-center gap-3 mb-12">
+                <button onclick="filterProducts('all')" class="filter-btn active px-5 py-2.5 rounded-full text-sm font-bold bg-olive text-white shadow transition" data-filter="all" data-i18n="filter_all">Toutes les cultures</button>
+                <button onclick="filterProducts('dates')" class="filter-btn px-5 py-2.5 rounded-full text-sm font-bold bg-sand text-stone-700 hover:bg-olive/10 transition" data-filter="dates" data-i18n="filter_dates">Dattes (التمر)</button>
+                <button onclick="filterProducts('grapes')" class="filter-btn px-5 py-2.5 rounded-full text-sm font-bold bg-sand text-stone-700 hover:bg-olive/10 transition" data-filter="grapes" data-i18n="filter_grapes">Raisins (العنب)</button>
+                <button onclick="filterProducts('herbs')" class="filter-btn px-5 py-2.5 rounded-full text-sm font-bold bg-sand text-stone-700 hover:bg-olive/10 transition" data-filter="herbs" data-i18n="filter_herbs">zitoun  (الزيتون)</button>
+            </div>
+
+            <!-- Product Showcase Cards Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8" id="productsGrid">
+                
+                <!-- Product 1: Dattes -->
+                <div class="product-card bg-cream rounded-3xl p-6 border border-stone-200/80 shadow-sm hover:shadow-xl transition flex flex-col justify-between" data-category="dates">
+                    <div>
+                        <div class="grid grid-cols-2 gap-3 mb-5">
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTsHuirFTViDePXRy8k-2XvUq3M17NwyJLxvvQ6Vgbl8Q&s=10" 
+                                 onerror="this.src='https://placehold.co/500x400/C87D32/FFFFFF?text=Palmeraie'"
+                                 alt="Palmier dattier" class="w-full h-40 object-cover rounded-2xl">
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSkVzIl3qmYoH18Jxy06KN_lXkNN4EC33nfomZUZ9FAPg&s=10" 
+                                 onerror="this.src='https://placehold.co/500x400/9E5E1E/FFFFFF?text=Dattes'"
+                                 alt="Bol de dattes" class="w-full h-40 object-cover rounded-2xl">
+                        </div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="px-3 py-1 rounded-lg bg-amberDate/15 text-amberDate-dark text-xs font-bold" data-i18n="badge_dates">100% Naturel</span>
+                            <span class="text-xs text-stone-500 font-medium"><i class="fa-regular fa-calendar mr-1"></i> <span data-i18n="season_dates">Saison : Sept - Déc</span></span>
+                        </div>
+                        <h3 class="text-2xl font-extrabold text-olive-dark mb-2" data-i18n="prod1_title">Dattes de Qualité Supérieure</h3>
+                        <p class="text-stone-600 text-sm leading-relaxed mb-4" data-i18n="prod1_desc">
+                            Des dattes charnues, naturellement sucrées et récoltées à maturité optimale dans nos palmeraies. Idéales pour la distribution et l'exportation.
+                        </p>
+                        <ul class="space-y-2 text-xs font-semibold text-stone-700 mb-6">
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-amberDate"></i> <span data-i18n="prod1_feat1">Variétés : Majhoul, Boufeggous, Jihel</span></li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-amberDate"></i> <span data-i18n="prod1_feat2">Tri rigoureux & conservation optimale</span></li>
+                        </ul>
+                    </div>
+                    <button onclick="openProductModal('dates')" class="w-full py-3.5 px-5 rounded-2xl bg-amberDate hover:bg-amberDate-dark text-white font-bold text-sm transition flex items-center justify-center gap-2 shadow">
+                        <span data-i18n="btn_details">Voir la Fiche Promotionnelle</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                    </button>
+                </div>
+
+                <!-- Product 2: Raisins -->
+                <div class="product-card bg-cream rounded-3xl p-6 border border-stone-200/80 shadow-sm hover:shadow-xl transition flex flex-col justify-between" data-category="grapes">
+                    <div>
+                        <div class="grid grid-cols-2 gap-3 mb-5">
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTs6HMm8ykWfYBkdyG1dhLHB8yW9O0WzzNweZgLo-kf-A&s=10" 
+                                 onerror="this.src='https://placehold.co/500x400/3B5E2B/FFFFFF?text=Vignoble'"
+                                 alt="Vignoble Ramchon Firma" class="w-full h-40 object-cover rounded-2xl">
+                            <img src="https://images.unsplash.com/photo-1537640538966-79f369143f8f?auto=format&fit=crop&w=500&q=80" 
+                                 onerror="this.src='https://placehold.co/500x400/582C4D/FFFFFF?text=Raisins'"
+                                 alt="Grappes de raisins" class="w-full h-40 object-cover rounded-2xl">
+                        </div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="px-3 py-1 rounded-lg bg-purple-100 text-purple-800 text-xs font-bold" data-i18n="badge_grapes">Raisins de Table</span>
+                            <span class="text-xs text-stone-500 font-medium"><i class="fa-regular fa-calendar mr-1"></i> <span data-i18n="season_grapes">Saison : Juin - Oct</span></span>
+                        </div>
+                        <h3 class="text-2xl font-extrabold text-olive-dark mb-2" data-i18n="prod2_title">Raisins Frais des Vignobles</h3>
+                        <p class="text-stone-600 text-sm leading-relaxed mb-4" data-i18n="prod2_desc">
+                            Cultivés sous un climat ensoleillé avec une irrigation maîtrisée, nos raisins offrent des grappes généreuses, juteuses et riches en saveurs.
+                        </p>
+                        <ul class="space-y-2 text-xs font-semibold text-stone-700 mb-6">
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-olive"></i> <span data-i18n="prod2_feat1">Raisins Noirs, Rouges & Blancs (Muscat, Red Globe)</span></li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-olive"></i> <span data-i18n="prod2_feat2">Cueillette manuelle délicate en cagettes</span></li>
+                        </ul>
+                    </div>
+                    <button onclick="openProductModal('grapes')" class="w-full py-3.5 px-5 rounded-2xl bg-olive hover:bg-olive-dark text-white font-bold text-sm transition flex items-center justify-center gap-2 shadow">
+                        <span data-i18n="btn_details">Voir la Fiche Promotionnelle</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                    </button>
+                </div>
+
+                <!-- Product 3: Herbes Fraîches (Rbi3) -->
+                <div class="product-card bg-cream rounded-3xl p-6 border border-stone-200/80 shadow-sm hover:shadow-xl transition flex flex-col justify-between" data-category="herbs">
+                    <div>
+                        <div class="grid grid-cols-2 gap-3 mb-5">
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSpmuOFiZPvLZgpz3cWOBmRu5a3e4Fm_9p3n7jb3CWwLg&s=10" 
+                                 onerror="this.src='https://placehold.co/500x400/3B5E2B/FFFFFF?text=Menthe+Fraiche'"
+                                 alt="Menthe fraîche" class="w-full h-40 object-cover rounded-2xl">
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQG0bYFYby7ZIQOmEEsWT3y-ddT-uqnTKss1VdO-7pU5w&s=10" 
+                                 onerror="this.src='https://placehold.co/500x400/5A8246/FFFFFF?text=Persil+Coriandre'"
+                                 alt="Persil et coriandre" class="w-full h-40 object-cover rounded-2xl">
+                        </div>
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="px-3 py-1 rounded-lg bg-olive/15 text-olive-dark text-xs font-bold" data-i18n="badge_herbs">Récolte du Jour</span>
+                            <span class="text-xs text-stone-500 font-medium"><i class="fa-regular fa-calendar mr-1"></i> <span data-i18n="season_herbs">Disponible Toute l'Année</span></span>
+                        </div>
+                        <h3 class="text-2xl font-extrabold text-olive-dark mb-2" data-i18n="prod3_title">Herbes Fraîches & zitoun ( الزتون)</h3>
+                        <p class="text-stone-600 text-sm leading-relaxed mb-4" data-i18n="prod3_desc">
+                            Des bottes d'herbes aromatiques fraîchement coupées & zit zitoun de types deffirent :
+                        </p>
+                        <ul class="space-y-2 text-xs font-semibold text-stone-700 mb-6">
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-olive"></i> <span data-i18n="prod3_feat1">Menthe (Naanaa), Coriandre (Qazbour), Persil (Maadnous).</span></li>
+                            <li class="flex items-center gap-2"><i class="fa-solid fa-circle-check text-olive"></i> <span data-i18n="prod3_feat2">Arôme intense & zit de qualite.</span></li>
+                        </ul>
+                    </div>
+                    <button onclick="openProductModal('herbs')" class="w-full py-3.5 px-5 rounded-2xl bg-olive hover:bg-olive-dark text-white font-bold text-sm transition flex items-center justify-center gap-2 shadow">
+                        <span data-i18n="btn_details">Voir la Fiche Promotionnelle</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Nos Engagements / Valeurs Section -->
+    <section id="engagements" class="py-16 sm:py-24 bg-sand/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="text-olive font-bold text-xs uppercase tracking-widest" data-i18n="val_sub">Pourquoi Ramchon Firma ?</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-olive-dark mt-2 mb-4" data-i18n="val_title">Nos Engagements Agricoles</h2>
+                <p class="text-stone-600 text-sm sm:text-base" data-i18n="val_desc">
+                    Une agriculture responsable alliant méthodes modernes et respect des traditions de la terre.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Pillar 1: Nature -->
+                <div class="bg-white rounded-3xl p-8 text-center shadow-sm border border-stone-200/70 hover:shadow-md transition">
+                    <div class="w-16 h-16 mx-auto rounded-2xl bg-olive/10 text-olive flex items-center justify-center text-3xl mb-5">
+                        <i class="fa-solid fa-leaf"></i>
+                    </div>
+                    <h3 class="text-xl font-extrabold text-olive-dark mb-3" data-i18n="val1_title">Nature & Durabilité</h3>
+                    <p class="text-stone-600 text-sm leading-relaxed" data-i18n="val1_desc">
+                        Gestion raisonnée de l'eau par goutte-à-goutte et préservation de la fertilité naturelle des sols pour des récoltes saines.
+                    </p>
+                </div>
+
+                <!-- Pillar 2: Quality -->
+                <div class="bg-white rounded-3xl p-8 text-center shadow-sm border border-stone-200/70 hover:shadow-md transition">
+                    <div class="w-16 h-16 mx-auto rounded-2xl bg-amberDate/15 text-amberDate flex items-center justify-center text-3xl mb-5">
+                        <i class="fa-solid fa-award"></i>
+                    </div>
+                    <h3 class="text-xl font-extrabold text-olive-dark mb-3" data-i18n="val2_title">Qualité Certifiée</h3>
+                    <p class="text-stone-600 text-sm leading-relaxed" data-i18n="val2_desc">
+                        Sélection rigoureuse à chaque étape, du semis jusqu'à la récolte, pour offrir des produits irréprochables aux professionnels.
+                    </p>
+                </div>
+
+                <!-- Pillar 3: Tradition -->
+                <div class="bg-white rounded-3xl p-8 text-center shadow-sm border border-stone-200/70 hover:shadow-md transition">
+                    <div class="w-16 h-16 mx-auto rounded-2xl bg-olive/10 text-olive flex items-center justify-center text-3xl mb-5">
+                        <i class="fa-solid fa-hand-holding-heart"></i>
+                    </div>
+                    <h3 class="text-xl font-extrabold text-olive-dark mb-3" data-i18n="val3_title">Tradition & Savoir-Faire</h3>
+                    <p class="text-stone-600 text-sm leading-relaxed" data-i18n="val3_desc">
+                        L'amour du métier d'agriculteur transmis avec passion pour valoriser les richesses de notre terroir.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Notre Ferme / Galerie Section -->
+    <section id="ferme" class="py-16 sm:py-24 bg-cream">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-4">
+                <div>
+                    <span class="text-amberDate font-bold text-xs uppercase tracking-widest" data-i18n="farm_sub">Immersion au Domaine</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-olive-dark mt-2" data-i18n="farm_title">Notre Ferme en Images</h2>
+                </div>
+                <p class="text-stone-600 text-sm max-w-md" data-i18n="farm_desc">
+                    Cliquez sur une photo pour agrandir et découvrir nos parcelles de palmiers, nos vignes et nos cultures d'herbes fraîches.
+                </p>
+            </div>
+
+            <!-- Interactive Photo Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <div onclick="openLightbox('https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=1200&q=85', 'Les terres fertiles de Ramchon Firma au lever du soleil')" class="group cursor-pointer relative rounded-2xl overflow-hidden h-64 shadow-md">
+                    <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=600&q=80" 
+                         onerror="this.src='https://placehold.co/600x400/3B5E2B/FFFFFF?text=Domaine+Ramchon'"
+                         alt="Champs agricoles" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    <div class="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
+                        <span class="w-11 h-11 rounded-full bg-white text-olive-dark flex items-center justify-center shadow-lg"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
+                    </div>
+                </div>
+
+                <div onclick="openLightbox('https://images.unsplash.com/photo-1601493700631-2b16ec4b4716?auto=format&fit=crop&w=1200&q=85', 'Nos palmeraies productrices de dattes de qualité')" class="group cursor-pointer relative rounded-2xl overflow-hidden h-64 shadow-md">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSEpSt04zbj68yQthe2besgdoI1X5_abV6XyLIHFyTNDw&s=10" 
+                         onerror="this.src='https://placehold.co/600x400/C87D32/FFFFFF?text=Palmeraie'"
+                         alt="Palmeraie" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    <div class="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
+                        <span class="w-11 h-11 rounded-full bg-white text-olive-dark flex items-center justify-center shadow-lg"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
+                    </div>
+                </div>
+
+                <div onclick="openLightbox('https://images.unsplash.com/photo-1506377247377-2a5b3b417ebb?auto=format&fit=crop&w=1200&q=85', 'Nos rangées de vignes en pleine maturité')" class="group cursor-pointer relative rounded-2xl overflow-hidden h-64 shadow-md">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS80iqxeWlLt5ZC1FHNVKt9jXXQmLV8rkHokdAgKrMfIQ&s=10" 
+                         onerror="this.src='https://placehold.co/600x400/4A3B5E/FFFFFF?text=Vignobles'"
+                         alt="Vignes" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    <div class="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
+                        <span class="w-11 h-11 rounded-full bg-white text-olive-dark flex items-center justify-center shadow-lg"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
+                    </div>
+                </div>
+
+                <div onclick="openLightbox('https://images.unsplash.com/photo-1628556270448-4d4e4148e1b1?auto=format&fit=crop&w=1200&q=85', 'Culture maraîchère : Menthe fraîche et herbes aromatiques')" class="group cursor-pointer relative rounded-2xl overflow-hidden h-64 shadow-md">
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQs0yLIEBoqs5SP_YHEVB2s5_e7I6N6UEgN6dGc0PKP_g&s=10" 
+                         onerror="this.src='https://placehold.co/600x400/5A8246/FFFFFF?text=Herbes+Fraiches'"
+                         alt="Herbes fraîches" class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                    <div class="absolute inset-0 bg-black/30 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
+                        <span class="w-11 h-11 rounded-full bg-white text-olive-dark flex items-center justify-center shadow-lg"><i class="fa-solid fa-magnifying-glass-plus"></i></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Promotional Inquiry Section -->
+    <section id="contact" class="py-16 sm:py-24 bg-olive-dark text-cream relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Left Info Column -->
+                <div class="lg:col-span-5 space-y-6">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-amberDate text-white text-xs font-bold uppercase tracking-wider" data-i18n="contact_badge">
+                        Contact & Partenariats
+                    </span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-white leading-tight" data-i18n="contact_title">
+                        Intéressé par nos récoltes ? Contactez Ramchon Firma
+                    </h2>
+                    <p class="text-stone-300 text-sm sm:text-base leading-relaxed" data-i18n="contact_desc">
+                        Ce site est dédié à la présentation de notre production agricole. Pour toute demande d'information, visite de la ferme ou partenariat commercial (Dattes, Raisins, zitoun), écrivez-nous directement.
+                    </p>
+
+                    <div class="space-y-4 pt-2">
+                        <div class="flex items-center gap-4 bg-white/10 p-4 rounded-2xl border border-white/10">
+                            <div class="w-11 h-11 rounded-xl bg-amberDate flex items-center justify-center text-white text-lg shrink-0">
+                                <i class="fa-solid fa-phone"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-stone-300" data-i18n="contact_phone_lbl">Téléphone / WhatsApp</p>
+                                <p class="font-bold text-white text-base" dir="ltr">+212 682939533</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center gap-4 bg-white/10 p-4 rounded-2xl border border-white/10">
+                            <div class="w-11 h-11 rounded-xl bg-olive-light flex items-center justify-center text-white text-lg shrink-0">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-stone-300" data-i18n="contact_loc_lbl">Exploitation Agricole</p>
+                                <p class="font-bold text-white text-base" data-i18n="contact_loc_val">firma RM ,Ksar Lbour, tinjedad</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Promotional Contact Form -->
+                <div class="lg:col-span-7">
+                    <div class="bg-white text-stone-800 rounded-3xl p-6 sm:p-10 shadow-2xl">
+                        <h3 class="text-2xl font-extrabold text-olive-dark mb-2" data-i18n="form_title">Envoyer un Message</h3>
+                        <p class="text-stone-500 text-sm mb-6" data-i18n="form_sub">Notre équipe vous répondra dans les plus brefs délais.</p>
+
+                        <form id="contactForm" onsubmit="handleFormSubmit(event)" class="space-y-5">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                <div>
+                                    <label class="block text-xs font-bold uppercase text-stone-600 mb-2" data-i18n="form_name">Nom Complet *</label>
+                                    <input type="text" id="senderName" required placeholder="Ex: Ahmed Alami" class="w-full px-4 py-3 rounded-xl bg-cream border border-stone-300 focus:border-olive focus:ring-2 focus:ring-olive/20 outline-none text-sm transition">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold uppercase text-stone-600 mb-2" data-i18n="form_phone">Téléphone / WhatsApp *</label>
+                                    <input type="tel" id="senderPhone" required placeholder="Ex: 06 12 34 56 78" class="w-full px-4 py-3 rounded-xl bg-cream border border-stone-300 focus:border-olive focus:ring-2 focus:ring-olive/20 outline-none text-sm transition">
+                                </div>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold uppercase text-stone-600 mb-2" data-i18n="form_interest">Produit qui vous intéresse</label>
+                                <select id="productInterest" class="w-full px-4 py-3 rounded-xl bg-cream border border-stone-300 focus:border-olive focus:ring-2 focus:ring-olive/20 outline-none text-sm transition">
+                                    <option value="all" data-i18n="opt_all">Tous les produits (Dattes, Raisins, Rbi3 & Zitoun)</option>
+                                    <option value="dates" data-i18n="opt_dates">Dattes (التمر)</option>
+                                    <option value="grapes" data-i18n="opt_grapes">Raisins (العنب)</option>
+                                    <option value="herbs" data-i18n="opt_herbs">Herbes Fraîches / Rbi3 (الربيع)</option>
+                                    <option value="grapes" data-i18n="opt_herbs">ZITOUN (ازيتون )</option>
+
+                                </select>
+                            </div>
+
+                            <div>
+                                <label class="block text-xs font-bold uppercase text-stone-600 mb-2" data-i18n="form_msg">Votre Message *</label>
+                                <textarea id="senderMessage" rows="3" required placeholder="Bonjour  ait Ramchon , je souhaite avoir plus d'informations sur..." class="w-full px-4 py-3 rounded-xl bg-cream border border-stone-300 focus:border-olive focus:ring-2 focus:ring-olive/20 outline-none text-sm transition"></textarea>
+                            </div>
+
+                            <button type="submit" class="w-full py-4 rounded-2xl bg-olive hover:bg-olive-dark text-white font-bold text-base shadow-lg hover:shadow-xl transition flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-paper-plane"></i>
+                                <span data-i18n="form_submit">Envoyer ma Demande</span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-stone-900 text-stone-400 py-10 border-t border-stone-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-olive flex items-center justify-center text-white">
+                    <i class="fa-solid fa-seedling"></i>
+                </div>
+                <span class="font-extrabold text-white tracking-wide">RAMCHON FIRMA</span>
+            </div>
+            <p class="text-xs text-center" data-i18n="footer_copy">
+                © 2026 Ramchon Firma -- Samir Mazouar W.D -- Site Vitrine & Promotion Agricole . Tous droits réservés.
+            </p>
+            <div class="flex items-center gap-4 text-lg">
+                <a href="#contact" class="hover:text-white transition" aria-label="WhatsApp"><i class="fa-brands fa-whatsapp"></i></a>
+                <a href="#contact" class="hover:text-white transition" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+                <a href="#contact" class="hover:text-white transition" aria-label="Facebook"><i class="fa-brands fa-facebook"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Interactive Product Detail Modal (Promotional Fiche Produit) -->
+    <div id="productModal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-xl w-full overflow-hidden shadow-2xl transform transition-all animate-fadeIn">
+            <div class="relative h-56">
+                <img id="modalImg" src="" alt="Produit" class="w-full h-full object-cover">
+                <button onclick="closeProductModal()" class="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/90 hover:bg-white text-stone-800 flex items-center justify-center shadow-lg transition">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+                <span id="modalBadge" class="absolute bottom-4 left-6 px-3.5 py-1 rounded-full bg-olive text-white text-xs font-bold shadow"></span>
+            </div>
+            <div class="p-6 sm:p-8">
+                <h3 id="modalTitle" class="text-2xl font-extrabold text-olive-dark mb-2"></h3>
+                <p id="modalDesc" class="text-stone-600 text-sm leading-relaxed mb-5"></p>
+                <div class="bg-cream rounded-2xl p-4 mb-6 border border-stone-200/70">
+                    <h4 class="text-xs font-bold uppercase text-stone-500 mb-2" data-i18n="modal_specs">Caractéristiques & Disponibilité</h4>
+                    <ul id="modalList" class="space-y-2 text-sm text-stone-700 font-medium"></ul>
+                </div>
+                <div class="flex flex-col sm:flex-row gap-3">
+                    <a href="#contact" onclick="selectProductAndScroll()" class="flex-1 py-3.5 px-5 rounded-xl bg-olive hover:bg-olive-dark text-white font-bold text-sm text-center shadow transition">
+                        <i class="fa-solid fa-envelope mr-1"></i> <span data-i18n="modal_cta">Demander des Informations</span>
+                    </a>
+                    <button onclick="closeProductModal()" class="py-3.5 px-5 rounded-xl bg-sand hover:bg-stone-200 text-stone-700 font-bold text-sm transition" data-i18n="modal_close">
+                        Fermer
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Gallery Lightbox Modal -->
+    <div id="lightboxModal" onclick="closeLightbox()" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="max-w-4xl w-full text-center relative" onclick="event.stopPropagation()">
+            <button onclick="closeLightbox()" class="absolute -top-12 right-0 text-white hover:text-amberDate text-2xl p-2">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <img id="lightboxImg" src="" alt="Aperçu ferme" class="max-h-[75vh] mx-auto rounded-2xl shadow-2xl">
+            <p id="lightboxCaption" class="text-white font-medium text-sm sm:text-base mt-4"></p>
+        </div>
+    </div>
+
+    <!-- Custom Toast Notification (No alert() used!) -->
+    <div id="toastNotification" class="fixed bottom-6 right-6 z-50 hidden bg-olive-dark text-white px-6 py-4 rounded-2xl shadow-2xl border border-olive-light flex items-center gap-3 max-w-sm">
+        <div class="w-8 h-8 rounded-full bg-green-500/20 text-green-400 flex items-center justify-center shrink-0">
+            <i class="fa-solid fa-check"></i>
+        </div>
+        <div>
+            <p class="font-bold text-sm" id="toastTitle">Message envoyé !</p>
+            <p class="text-xs text-stone-300" id="toastMsg">Merci de contacter Ramchon Firma.</p>
+        </div>
+    </div>
+
+    <!-- JavaScript Application Logic -->
+    <script>
+        let currentLang = 'fr';
+        let selectedModalCategory = 'all';
+
+        // Product details database for modal
+        const productData = {
+            dates: {
+                fr: {
+                    badge: 'Récolte d\'Automne • 100% Naturel',
+                    title: 'Dattes Ramchon Firma (التمر)',
+                    desc: 'Nos palmeraies produisent des dattes d\'exception reconnues pour leur texture fondante, leur calibre généreux et leur goût naturellement caramélisé, sans aucun traitement chimique.',
+                    img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSDGHWgUCTVjHgyHAlNVgLqa1RS7xbAV7eZ2bj7wVMpew&s=10',
+                    specs: [
+                        'Variétés cultivées : Majhoul, Boufeggous, Jihel',
+                        'Usage : Marché national, grossistes et export',
+                        'Conditionnement promotionnel : Caisses de 5kg ou sur demande'
+                    ]
+                },
+                ar: {
+                    badge: 'محصول الخريف • طبيعي 100%',
+                    title: 'تمور فيرما رامشون الفاخرة',
+                    desc: 'تنتج واحاتنا أجود أنواع التمور المعروفة بمذاقها الحلو الطبيعي وحجمها الممتاز، مع عناية فائقة أثناء الجني والفرز لضمان أعلى معايير الجودة.',
+                    img: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSDGHWgUCTVjHgyHAlNVgLqa1RS7xbAV7eZ2bj7wVMpew&s=10',
+                    specs: [
+                        'الأصناف المتوفرة: المجهول، بوفقوس، الجيهل',
+                        'موجه للأسواق الوطنية، تجار الجملة والتصدير',
+                        'توضيب احترافي يحافظ على طراوة التمر'
+                    ]
+                }
+            },
+            grapes: {
+                fr: {
+                    badge: 'Vignobles Ensoleillés • Croquant & Sucré',
+                    title: 'Raisins de Table Ramchon Firma (العنب)',
+                    desc: 'Nos vignes bénéficient d\'un ensoleillement idéal permettant d\'obtenir des grappes denses aux grains fermes, juteux et riches en arômes.',
+                    img: 'https://images.unsplash.com/photo-1537640538966-79f369143f8f?auto=format&fit=crop&w=900&q=80',
+                    specs: [
+                        'Variétés : Raisins noirs, rouges et blancs (Muscat, Red Globe)',
+                        'Récolte manuelle matinale pour préserver la pruine naturelle',
+                        'Disponibilité saisonnière : Juin à Octobre'
+                    ]
+                },
+                ar: {
+                    badge: 'كروم مشمسة • مذاق حلو وطازج',
+                    title: 'عنب المائدة من فيرما رامشون',
+                    desc: 'تستفيد كرومنا من مناخ مشمس وعناية مستمرة لإنتاج عناقيد عنب وفيرة ذات حبات متماسكة وعصيرية غنية بالنكهة الطبيعية.',
+                    img: 'https://images.unsplash.com/photo-1537640538966-79f369143f8f?auto=format&fit=crop&w=900&q=80',
+                    specs: [
+                        'الأصناف: العنب الأسود، الأحمر والأبيض',
+                        'قطف يدوي دقيق في الصباح الباكر للحفاظ على الجودة',
+                        'موسم الإنتاج: من يونيو إلى أكتوبر'
+                    ]
+                }
+            },
+            herbs: {
+                fr: {
+                    badge: 'Fraîcheur du Matin • Toute l\'Année',
+                    title: 'Zitoun & Rbi3 (الربيع و الزيتون)',
+                    desc: 'Cultivées en plein champ avec une eau pure, nos herbes aromatiques (Rbi3) , goutt de qualite de zitoun.',
+                    img: 'https://www.bing.com/th/id/OIP.Y0pWgawYvtrWApGrZjC_HQHaEJ?w=212&h=128&c=8&rs=1&qlt=90&o=6&dpr=1.5&pid=ImgAns&rm=2',
+                    specs: [
+                        'Cultures : Menthe (Naanaa), Coriandre (Qazbour), Persil (Maadnous), Basilic',
+                        'Coupe quotidienne sur commande pour les marchés et distributeurs',
+                        'Production continue toute l\'année'
+                    ]
+                },
+                ar: {
+                    badge: 'طراوة يومية • متوفر طوال السنة',
+                    title: 'الربيع والأعشاب الطازجة (فيرما رامشون)',
+                    desc: 'تُزرع أعشابنا العطرية و شجر الزيتون في حقول خصبة وتُسقى بمياه نقية لتمنحكم لوناً أخضر زاهياً ورائحة زكية تدوم طويلاً.',
+                    img: 'https://www.bing.com/th/id/OIP.Y0pWgawYvtrWApGrZjC_HQHaEJ?w=212&h=128&c=8&rs=1&qlt=90&o=6&dpr=1.5&pid=ImgAns&rm=2',
+                    specs: [
+                        'المنتجات: النعناع الطازج، القزبر، المعدنوس، والحبق',
+                        'حصاد يومي طازج موجه للأسواق والموزعين',
+                        'إنتاج مستمر على مدار السنة'
+                    ]
+                }
+            }
+        };
+
+        // Bilingual UI Dictionary (French / Arabic)
+        const translations = {
+            fr: {
+                top_banner: "🌿 Production Agricole 100% Naturelle — Dattes, Raisins & Herbes Fraîches (Rbi3) | Site Vitrine & Partenariats",
+                brand_sub: "Excellence Agricole",
+                nav_home: "Accueil",
+                nav_products: "Nos Produits",
+                nav_values: "Nos Engagements",
+                nav_farm: "Notre Ferme",
+                nav_contact: "Contact",
+                nav_cta: "Devenir Partenaire",
+                hero_badge: "Vitrine Officielle de Production Agricole",
+                hero_tagline: "FRAIS. DURABLE. RICHESSE AGRICOLE.",
+                hero_desc: "Découvrez le savoir-faire de notre domaine agricole spécialisé dans la culture et la récolte de dattes savoureuses, de raisins gorgés de soleil et d'herbes fraîches parfumées (Rbi3).",
+                hero_btn_products: "Explorer Nos Récoltes",
+                hero_btn_contact: "Contact Direct & Publicité",
+                tag_dates: "Récolte Premium",
+                cat_dates_title: "DATTES (التمر)",
+                cat_dates_sub: "Majhoul, Boufeggous & Variétés Authentiques",
+                tag_grapes: "Vignobles Ensoleillés",
+                cat_grapes_title: "RAISINS (العنب)",
+                cat_grapes_sub: "Raisins Noirs, Rouges & Blancs Croquants",
+                tag_herbs: "Fraîcheur Quotidienne",
+                cat_herbs_title: "HERBES FRAÎCHES (الربيع)",
+                cat_herbs_sub: "Menthe, Coriandre, Persil & Aromates",
+                sec_prod_sub: "Catalogue Promotionnel",
+                sec_prod_title: "Nos Produits Phares",
+                sec_prod_desc: "Chez Ramchon Firma, chaque culture est suivie avec rigueur pour garantir une fraîcheur irréprochable destinée aux grossistes, marchés et partenaires.",
+                filter_all: "Toutes les cultures",
+                filter_dates: "Dattes (التمر)",
+                filter_grapes: "Raisins (العنب)",
+                filter_herbs: "Herbes / Rbi3 (الربيع)",
+                badge_dates: "100% Naturel",
+                season_dates: "Saison : Sept - Déc",
+                prod1_title: "Dattes de Qualité Supérieure",
+                prod1_desc: "Des dattes charnues, naturellement sucrées et récoltées à maturité optimale dans nos palmeraies. Idéales pour la distribution et l'exportation.",
+                prod1_feat1: "Variétés : Majhoul, Boufeggous, Jihel",
+                prod1_feat2: "Tri rigoureux & conservation optimale",
+                badge_grapes: "Raisins de Table",
+                season_grapes: "Saison : Juin - Oct",
+                prod2_title: "Raisins Frais des Vignobles",
+                prod2_desc: "Cultivés sous un climat ensoleillé avec une irrigation maîtrisée, nos raisins offrent des grappes généreuses, juteuses et riches en saveurs.",
+                prod2_feat1: "Raisins Noirs, Rouges & Blancs (Muscat, Red Globe)",
+                prod2_feat2: "Cueillette manuelle délicate en cagettes",
+                badge_herbs: "Récolte du Jour",
+                season_herbs: "Disponible Toute l'Année",
+                prod3_title: "Herbes Fraîches & Rbi3 (الربيع)",
+                prod3_desc: "Des bottes d'herbes aromatiques fraîchement coupées chaque matin : menthe parfumée, coriandre, persil plat et basilic d'une verdure éclatante.",
+                prod3_feat1: "Menthe (Naanaa), Coriandre (Qazbour), Persil (Maadnous)",
+                prod3_feat2: "Arôme intense & fraîcheur garantie",
+                btn_details: "Voir la Fiche Promotionnelle",
+                val_sub: "Pourquoi Ramchon Firma ?",
+                val_title: "Nos Engagements Agricoles",
+                val_desc: "Une agriculture responsable alliant méthodes modernes et respect des traditions de la terre.",
+                val1_title: "Nature & Durabilité",
+                val1_desc: "Gestion raisonnée de l'eau par goutte-à-goutte et préservation de la fertilité naturelle des sols pour des récoltes saines.",
+                val2_title: "Qualité Certifiée",
+                val2_desc: "Sélection rigoureuse à chaque étape, du semis jusqu'à la récolte, pour offrir des produits irréprochables aux professionnels.",
+                val3_title: "Tradition & Savoir-Faire",
+                val3_desc: "L'amour du métier d'agriculteur transmis avec passion pour valoriser les richesses de notre terroir.",
+                farm_sub: "Immersion au Domaine",
+                farm_title: "Notre Ferme en Images",
+                farm_desc: "Cliquez sur une photo pour agrandir et découvrir nos parcelles de palmiers, nos vignes et nos cultures d'herbes fraîches.",
+                contact_badge: "Contact & Partenariats",
+                contact_title: "Intéressé par nos récoltes ? Contactez Ramchon Firma",
+                contact_desc: "Ce site est dédié à la présentation de notre production agricole. Pour toute demande d'information, visite de la ferme ou partenariat commercial (Dattes, Raisins, Rbi3), écrivez-nous directement.",
+                contact_phone_lbl: "Téléphone / WhatsApp",
+                contact_loc_lbl: "Exploitation Agricole",
+                contact_loc_val: "Domaine Ramchon Firma, Maroc",
+                form_title: "Envoyer un Message",
+                form_sub: "Notre équipe vous répondra dans les plus brefs délais.",
+                form_name: "Nom Complet *",
+                form_phone: "Téléphone / WhatsApp *",
+                form_interest: "Produit qui vous intéresse",
+                opt_all: "Tous les produits (Dattes, Raisins, Rbi3)",
+                opt_dates: "Dattes (التمر)",
+                opt_grapes: "Raisins (العنب)",
+                opt_herbs: "Herbes Fraîches / Rbi3 (الربيع)",
+                form_msg: "Votre Message *",
+                form_submit: "Envoyer ma Demande",
+                footer_copy: "© 2026 Ramchon Firma — Site Vitrine & Promotion Agricole (Dattes, Raisins, Herbes Fraîches). Tous droits réservés.",
+                modal_specs: "Caractéristiques & Disponibilité",
+                modal_cta: "Demander des Informations",
+                modal_close: "Fermer"
+            },
+            ar: {
+                top_banner: "🌿 إنتاج فلاحي طبيعي 100% — التمر، العنب، والربيع و الزيتون | موقع إشهاري للتعريف بالمنتجات",
+                brand_sub: "الفلاح : حسن رمشون",
+                nav_home: "الرئيسية",
+                nav_products: "منتجاتنا",
+                nav_values: "التزاماتنا",
+                nav_farm: "ضيعتنا",
+                nav_contact: "تواصل معنا",
+                nav_cta: "كن شريكاً لنا",
+                hero_badge: "الموقع الإشهاري الرسمي لضيعة رمشون فيرما",
+                hero_tagline: "طازج. مستدام. خيرات فلاحية.",
+                hero_desc: "اكتشفوا خبرة ضيعتنا الفلاحية المتخصصة في زراعة وإنتاج أجود أنواع التمور، العنب الحلو، والربيع والأعشاب الطازجة ذات الجودة العالية.",
+                hero_btn_products: "اكتشف محاصيلنا",
+                hero_btn_contact: "تواصل مباشر وإشهار",
+                tag_dates: "جودة ممتازة",
+                cat_dates_title: "التمر (DATTES)",
+                cat_dates_sub: "المجهول، بوفقوس وأصناف أصيلة",
+                tag_grapes: "كروم مشمسة",
+                cat_grapes_title: "العنب (RAISINS)",
+                cat_grapes_sub: "عنب أسود، أحمر وأبيض طازج",
+                tag_herbs: "طراوة يومية",
+                cat_herbs_title: "الربيع والأعشاب (HERBES)",
+                cat_herbs_sub: "نعناع، قزبر، معدنوس وأعشاب عطرية",
+                sec_prod_sub: "كتالوج إشهاري",
+                sec_prod_title: "منتجاتنا الفلاحية",
+                sec_prod_desc: "في فيرما رامشون، نعتني بكل محصول بدقة لضمان طراوة وجودة لا مثيل لها موجهة للأسواق وتجار الجملة والشركاء.",
+                filter_all: "جميع المحاصيل",
+                filter_dates: "التمر",
+                filter_grapes: "العنب",
+                filter_herbs: "الربيع والزيتون",
+                badge_dates: "طبيعي 100%",
+                season_dates: "الموسم: شتنبر - دجنبر",
+                prod1_title: "تمور عالية الجودة",
+                prod1_desc: "تمور لحمية وحلوة بشكل طبيعي تُجنى في ذروة نضجها من واحاتنا. مثالية للتوزيع والتسويق.",
+                prod1_feat1: "الأصناف: المجهول، بوفقوس، الجيهل",
+                prod1_feat2: "فرز دقيق وحفظ مثالي",
+                badge_grapes: "عنب المائدة",
+                season_grapes: "الموسم: يونيو - أكتوبر",
+                prod2_title: "عنب طازج من الكروم",
+                prod2_desc: "يُزرع تحت شمس دافئة وبسقي منتظم ليمنح عناقيد وفيرة، عصيرية وغنية بالمذاق الأصيل.",
+                prod2_feat1: "عنب أسود، أحمر وأبيض",
+                prod2_feat2: "قطف يدوي بعناية فائقة",
+                badge_herbs: "حصاد اليوم",
+                season_herbs: "متوفر طوال السنة",
+                prod3_title: "الربيع والأعشاب الطازجة",
+                prod3_desc: "حزم من الأعشاب العطرية تُحصد كل صباح: نعناع فواح، قزبر، معدنوس وحبق بلون أخضر زاهٍ.",
+                prod3_feat1: "نعناع، قزبر، معدنوس طازج",
+                prod3_feat2: "رائحة زكية وطراوة مضمونة",
+                btn_details: "عرض البطاقة الإشهارية",
+                val_sub: "لماذا فيرما رمشون؟",
+                val_title: "التزاماتنا الفلاحية",
+                val_desc: "فلاحة مسؤولة تجمع بين التقنيات الحديثة واحترام تقاليد الأرض.",
+                val1_title: "الطبيعة والاستدامة",
+                val1_desc: "تدبير معقلن لمياه السقي بالتنقيط والحفاظ على خصوبة التربة الطبيعية لإنتاج محاصيل صحية.",
+                val2_title: "جودة مضمونة",
+                val2_desc: "انتقاء صارم في كل مرحلة من الزراعة حتى الحصاد لتقديم منتجات تليق بتطلعات المهنيين.",
+                val3_title: "الأصالة والخبرة",
+                val3_desc: "شغف العمل الفلاحي المتوارث لتثمين خيرات أرضنا المعطاءة.",
+                farm_sub: "جولة في الضيعة",
+                farm_title: "ضيعتنا في صور",
+                farm_desc: "اضغط على أي صورة لتكبيرها واكتشاف واحات النخيل، الكروم وحقول الربيع.",
+                contact_badge: "التواصل والشراكات",
+                contact_title: "مهتم بمحاصيلنا؟ تواصل مع فيرما رامشون",
+                contact_desc: "هذا الموقع مخصص للتعريف بإنتاجنا الفلاحي لأغراض إشهارية. لأي استفسار، زيارة للضيعة أو شراكة تجارية (التمر، العنب، الربيع)، راسلونا مباشرة.",
+                contact_phone_lbl: "الهاتف / واتساب",
+                contact_loc_lbl: "موقع الضيعة الفلاحية",
+                contact_loc_val: "ضيعة فيرما رامشون، المغرب",
+                form_title: "أرسل رسالة",
+                form_sub: "سيتواصل معكم فريقنا في أقرب وقت ممكن.",
+                form_name: "الاسم الكامل *",
+                form_phone: "الهاتف / واتساب *",
+                form_interest: "المنتج الذي يهمك",
+                opt_all: "جميع المنتجات (التمر، العنب، الربيع)",
+                opt_dates: "التمر",
+                opt_grapes: "العنب",
+                opt_herbs: "الربيع والأعشاب الطازجة",
+                form_msg: "رسالتك *",
+                form_submit: "إرسال الطلب",
+                footer_copy: "© 2026 فيرما رامشون -- سمير مزوار -- موقع إشهاري للتعريف بالمنتجات الفلاحية. جميع الحقوق محفوظة.",
+                modal_specs: "المواصفات والتوفر",
+                modal_cta: "طلب معلومات إضافية",
+                modal_close: "إغلاق"
+            }
+        };
+
+        // Toggle French / Arabic with automatic RTL direction
+        function toggleLanguage() {
+            currentLang = currentLang === 'fr' ? 'ar' : 'fr';
+            const htmlEl = document.documentElement;
+            htmlEl.setAttribute('lang', currentLang);
+            htmlEl.setAttribute('dir', currentLang === 'ar' ? 'rtl' : 'ltr');
+
+            // Update toggle button labels
+            const nextLabel = currentLang === 'fr' ? 'العربية' : 'Français';
+            document.getElementById('langLabel').textContent = nextLabel;
+            document.getElementById('langLabelMobile').textContent = nextLabel;
+
+            // Translate all elements with data-i18n attribute
+            document.querySelectorAll('[data-i18n]').forEach(el => {
+                const key = el.getAttribute('data-i18n');
+                if (translations[currentLang][key]) {
+                    el.textContent = translations[currentLang][key];
+                }
+            });
+        }
+
+        // Mobile menu toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Category Filter for Product Cards
+        function filterProducts(category) {
+            // Update active button styling
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                if (btn.getAttribute('data-filter') === category) {
+                    btn.classList.remove('bg-sand', 'text-stone-700');
+                    btn.classList.add('bg-olive', 'text-white', 'shadow');
+                } else {
+                    btn.classList.remove('bg-olive', 'text-white', 'shadow');
+                    btn.classList.add('bg-sand', 'text-stone-700');
+                }
+            });
+
+            // Show/hide cards
+            document.querySelectorAll('.product-card').forEach(card => {
+                if (category === 'all' || card.getAttribute('data-category') === category) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+        }
+
+        // Open Promotional Product Modal
+        function openProductModal(category) {
+            selectedModalCategory = category;
+            const item = productData[category][currentLang];
+            document.getElementById('modalImg').src = item.img;
+            document.getElementById('modalBadge').textContent = item.badge;
+            document.getElementById('modalTitle').textContent = item.title;
+            document.getElementById('modalDesc').textContent = item.desc;
+
+            const listEl = document.getElementById('modalList');
+            listEl.innerHTML = '';
+            item.specs.forEach(spec => {
+                const li = document.createElement('li');
+                li.className = 'flex items-start gap-2';
+                li.innerHTML = `<i class="fa-solid fa-check text-olive mt-1"></i><span>${spec}</span>`;
+                listEl.appendChild(li);
+            });
+
+            document.getElementById('productModal').classList.remove('hidden');
+        }
+
+        function closeProductModal() {
+            document.getElementById('productModal').classList.add('hidden');
+        }
+
+        function selectProductAndScroll() {
+            document.getElementById('productInterest').value = selectedModalCategory;
+            closeProductModal();
+        }
+
+        // Gallery Lightbox
+        function openLightbox(src, caption) {
+            document.getElementById('lightboxImg').src = src;
+            document.getElementById('lightboxCaption').textContent = caption;
+            document.getElementById('lightboxModal').classList.remove('hidden');
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightboxModal').classList.add('hidden');
+        }
+
+        // Handle Promotional Contact Form Submission
+        function handleFormSubmit(e) {
+            e.preventDefault();
+            const name = document.getElementById('senderName').value.trim();
+            
+            const toast = document.getElementById('toastNotification');
+            const toastTitle = document.getElementById('toastTitle');
+            const toastMsg = document.getElementById('toastMsg');
+
+            if (currentLang === 'fr') {
+                toastTitle.textContent = `Merci ${name} !`;
+                toastMsg.textContent = "Votre demande a bien été enregistrée par Ramchon Firma.";
+            } else {
+                toastTitle.textContent = `شكراً لك ${name} !`;
+                toastMsg.textContent = "تم استلام رسالتك بنجاح من طرف فيرما رامشون.";
+            }
+
+            toast.classList.remove('hidden');
+            document.getElementById('contactForm').reset();
+
+            setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 4500);
+        }
+    </script>
+</body>
+</html>
